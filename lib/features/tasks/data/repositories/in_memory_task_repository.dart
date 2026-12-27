@@ -1,0 +1,23 @@
+import '../../domain/entities/task.dart';
+import '../../domain/repositories/task_repository.dart';
+import '../datasources/seed_tasks.dart';
+
+class InMemoryTaskRepository implements TaskRepository {
+  final List<Task> _tasks = seedTasks(DateTime.now());
+
+  @override
+  Future<List<Task>> getTasks() async => List.of(_tasks);
+
+  @override
+  Future<void> addTask(Task task) async => _tasks.add(task);
+
+  @override
+  Future<void> updateTask(Task task) async {
+    final index = _tasks.indexWhere((t) => t.id == task.id);
+    if (index != -1) _tasks[index] = task;
+  }
+
+  @override
+  Future<void> deleteTask(String id) async =>
+      _tasks.removeWhere((t) => t.id == id);
+}
